@@ -28,9 +28,9 @@ function Button({
   ...props 
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'outline' }) {
   const styles = {
-    primary: 'bg-ocean-blue text-white hover:bg-blue-600',
+    primary: 'bg-ocean-blue text-white hover:bg-[#B71C1C] shadow-lg shadow-red-900/40 hover:shadow-red-900/60',
     secondary: 'bg-volcanic-sand text-white hover:bg-opacity-90',
-    outline: 'border border-gray-200 text-premium-black hover:bg-gray-50'
+    outline: 'border border-white/20 text-white hover:bg-white/10 backdrop-blur-sm'
   };
   
   return (
@@ -144,12 +144,13 @@ function Hero() {
       <div className="absolute inset-0 z-0">
         <img 
           src="https://images.unsplash.com/photo-1621213032501-163e7759ff53?auto=format&fit=crop&q=80&w=2000" 
-          alt="Timanfaya Lanzarote Landscape" 
-          className="w-full h-full object-cover opacity-90"
+          alt="Timanfaya National Park, Lanzarote" 
+          className="w-full h-full object-cover opacity-80 scale-105"
           referrerPolicy="no-referrer"
         />
-        {/* We use a specific reddish-black gradient for the volcanic feel */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent"></div>
+        {/* Intense volcanic gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-transparent"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-12 items-center">

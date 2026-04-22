@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ocean-blue: #B71C1C; /* Volcanic Lava Red */
-  --color-volcanic-sand: #333333; /* Dark Lava Ash */
-  --color-premium-black: #0F0F0F;
-  --color-soft-gray: #F4F4F4;
-  --color-earth-orange: #E65100;
+  --color-ocean-blue: #D32F2F; /* Vibrant Lava Red */
+  --color-volcanic-sand: #1A1A1A; /* Deep Basalt Black */
+  --color-premium-black: #050505;
+  --color-soft-gray: #F0F0F0;
+  --color-earth-orange: #BF360C;
   
   --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
