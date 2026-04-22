@@ -18,6 +18,8 @@ import {
   X
 } from 'lucide-react';
 import { useI18n } from './context/I18nContext';
+import { useSettings } from './context/SettingsContext';
+import AdminPanel from './components/AdminPanel';
 
 // --- Shared Components ---
 
@@ -138,19 +140,24 @@ function Navbar() {
 
 function Hero() {
   const { t } = useI18n();
+  const { settings } = useSettings();
+  const imageUrl = settings.hero.imageUrl;
+  
   return (
-    <section className="relative h-screen flex items-center pt-20 overflow-hidden bg-black">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1621213032501-163e7759ff53?auto=format&fit=crop&q=80&w=2000" 
-          alt="Timanfaya National Park, Lanzarote" 
-          className="w-full h-full object-cover opacity-80 scale-105"
-          referrerPolicy="no-referrer"
-        />
-        {/* Intense volcanic gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-transparent"></div>
+    <section className="relative h-screen flex items-center pt-20 overflow-hidden">
+      {/* Portada - Timanfaya Image Layer */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-[2s]"
+        style={{ 
+          backgroundImage: `url('${imageUrl}')`,
+          backgroundColor: '#1a1a1a'
+        }}
+        role="img"
+        aria-label="Timanfaya National Park"
+      >
+        {/* Minimal gradient to keep text readable but image fully visible */}
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-12 items-center">
@@ -224,13 +231,11 @@ function Hero() {
 
 function Benefits() {
   const { t } = useI18n();
-  const items = [
-    { icon: <Clock />, ...t.benefits.time },
-    { icon: <CheckCircle2 />, ...t.benefits.organized },
-    { icon: <ShieldCheck />, ...t.benefits.price },
-    { icon: <Star />, ...t.benefits.premium },
-    { icon: <MapPin />, ...t.benefits.experts }
-  ];
+  const icons = [<Clock />, <CheckCircle2 />, <ShieldCheck />, <Star />, <MapPin />];
+  const items = t.benefits.items.map((item: any, i: number) => ({
+    ...item,
+    icon: icons[i % icons.length]
+  }));
 
   return (
     <section className="py-24 bg-white">
@@ -298,7 +303,7 @@ function Packs() {
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
           <div>
             <h2 className="text-4xl font-bold mb-4">{t.packs.title}</h2>
-            <p className="text-gray-500 max-w-md">Lanzarote es único. Elige el pack que mejor se adapte a tu estilo de viaje.</p>
+            <p className="text-gray-500 max-w-md">{t.packs.subHeadline}</p>
           </div>
           <div className="hidden md:block">
             <Button variant="outline" className="text-sm py-3">Ver todos los destinos</Button>
@@ -317,11 +322,10 @@ function Packs() {
 
 function HowItWorks() {
   const { t } = useI18n();
-  const steps = [
-    { title: t.howItWorks.step1.title, desc: t.howItWorks.step1.desc, num: '01' },
-    { title: t.howItWorks.step2.title, desc: t.howItWorks.step2.desc, num: '02' },
-    { title: t.howItWorks.step3.title, desc: t.howItWorks.step3.desc, num: '03' },
-  ];
+  const steps = t.howItWorks.steps.map((step: any, i: number) => ({
+    ...step,
+    num: `0${i + 1}`
+  }));
 
   return (
     <section id="how-it-works" className="py-24 bg-white">
@@ -489,17 +493,15 @@ function ContactForm() {
 }
 
 function Testimonials() {
-  const { t } = useI18n();
-  const reviews = [
-    { name: 'Marta y Luis', role: 'Pareja', text: 'Nos organizaron todo en 1 día. Increíble experiencia.', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' },
-    { name: 'Sophie', role: 'UK', text: 'Mucho mejor que reservar por separado.', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop' },
-    { name: 'Daniel', role: 'Germany', text: 'Servicio premium de verdad.', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop' }
-  ];
+  const { lang } = useI18n();
+  const { settings } = useSettings();
+  const reviews = settings.testimonials.reviews;
+  const title = lang === 'es' ? settings.testimonials.titleEs : settings.testimonials.titleEn;
 
   return (
     <section id="testimonials" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <h2 className="text-4xl font-bold text-center mb-16">{t.nav.testimonials}</h2>
+        <h2 className="text-4xl font-bold text-center mb-16">{title}</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {reviews.map((rev, idx) => (
             <div key={idx} className="p-10 rounded-[2rem] bg-soft-gray border border-gray-100 relative">
@@ -605,6 +607,7 @@ export default function AppContent() {
       <ContactForm />
       <Footer />
       <WhatsAppButton />
+      <AdminPanel />
     </div>
   );
 }
