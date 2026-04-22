@@ -1,0 +1,10 @@
+{
+  "name": "LanzaLuxury - Premium Lanzarote Travel Packs",
+  "description": "High-conversion vacation booking platform for personalized experiences in Lanzarote, featuring luxury packs, hotel + car combinations, and local expert concierge services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "multi-language",
+    "lead-generation",
+    "booking-flows"
+  ]
+}
