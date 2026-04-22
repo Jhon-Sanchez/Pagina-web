@@ -8,14 +8,14 @@ import multer from "multer";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Ensure uploads directory exists
-const uploadsDir = path.join(process.cwd(), "public", "uploads");
+// Ensure uploads directory exists - creating it at root to avoid Vite public folder issues
+const uploadsDir = path.resolve(process.cwd(), "uploads");
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 // Storage for settings
-const settingsPath = path.join(process.cwd(), "site-settings.json");
+const settingsPath = path.resolve(process.cwd(), "site-settings.json");
 
 // Multer config for uploads
 const storage = multer.diskStorage({
@@ -34,6 +34,8 @@ async function startServer() {
   const PORT = 3000;
 
   app.use(express.json());
+  
+  // Serve uploads ALWAYS, before any other middleware
   app.use("/uploads", express.static(uploadsDir));
 
   // Lead Submission
